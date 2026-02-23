@@ -8,9 +8,17 @@ import { formatTimecode, readingTime } from '~/utils/timecode';
 
 export async function loader({ request }) {
   const slug = request.url.split('/').at(-1);
-  const module = await import(`../articles.${slug}.mdx`);
-  const text = await import(`../articles.${slug}.mdx?raw`);
-  const readTime = readingTime(text.default);
+  const modules = import.meta.glob('../articles.*.mdx', { eager: true });
+  const rawModules = import.meta.glob('../articles.*.mdx', { eager: true, query: '?raw', import: 'default' });
+
+  const module = modules[`../articles.${slug}.mdx`];
+  const text = rawModules[`../articles.${slug}.mdx`];
+
+  if (!module || !text) {
+    throw new Response("Not Found", { status: 404 });
+  }
+
+  const readTime = readingTime(text);
   const ogImage = `${config.url}/static/${slug}-og.jpg`;
 
   return json({

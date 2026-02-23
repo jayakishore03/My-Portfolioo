@@ -35,7 +35,7 @@
 
 .name {
   text-transform: uppercase;
-  font-size: calc((24 / 16) * 1rem);
+  font-size: calc((60 / 16) * 1rem);
   letter-spacing: 0.3em;
   color: var(--textLight);
   margin-bottom: var(--space2XL);
@@ -46,15 +46,16 @@
   transition: opacity var(--durationL) var(--bezierFastoutSlowin) 0.2s;
 
   @media (--mediaLaptop) {
-    font-size: calc((22 / 16) * 1rem);
+    font-size: calc((50 / 16) * 1rem);
     margin-bottom: var(--spaceXL);
   }
 
   @media (--mediaTablet) {
-    font-size: calc((18 / 16) * 1rem);
+    font-size: calc((40 / 16) * 1rem);
   }
 
   @media (--mediaMobile) {
+    font-size: calc((30 / 16) * 1rem);
     margin-bottom: var(--spaceL);
     letter-spacing: 0.2em;
     white-space: nowrap;
